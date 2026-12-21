@@ -1,0 +1,44 @@
+.reserva {
+  position: relative;
+  padding-block: var(--espacio-9);
+  background: var(--color-acento);
+  color: var(--color-sobre-acento);
+}
+
+/* Rayas del poste en el borde de arriba */
+.reserva::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 10px;
+  background: var(--franja);
+  border-bottom: var(--borde);
+}
+
+.reserva__interior {
+  display: grid;
+  gap: var(--espacio-6);
+  align-items: end;
+}
+
+@media (min-width: 900px) {
+  .reserva__interior {
+    grid-template-columns: 1.3fr 0.7fr;
+  }
+}
+
+.reserva__titulo {
+  color: inherit;
+  font-size: var(--texto-4xl);
+}
+
+.reserva__acciones {
+  display: grid;
+  gap: var(--espacio-4);
+  justify-items: start;
+}
+
+.reserva__acciones p {
+  font-size: var(--texto-lg);
+  font-weight: 500;
+}

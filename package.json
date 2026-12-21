@@ -1,0 +1,14 @@
+{
+  "name": "barberia-turnos",
+  "private": true,
+  "scripts": {
+    "instalar": "npm install --prefix backend && npm install --prefix frontend",
+    "demo": "npm run build --prefix frontend && npm run demo --prefix backend",
+    "test": "npm test --prefix backend",
+    "build": "npm run build --prefix frontend && npm run build --prefix backend",
+    "start": "npm start --prefix backend"
+  },
+  "dependencies": {
+    "react-router": "^7.18.7"
+  }
+}

@@ -1,0 +1,170 @@
+/*GENERAL*/
+
+/* ---------- FORMULARIO (login y registro) ----------
+   Estilo "ticket": tarjeta con borde de tinta, sombra dura
+   y una línea perforada con muescas debajo del título. */
+.form-auth {
+    --relleno: var(--espacio-6);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--espacio-5);
+    width: min(100%, 26rem);
+    padding: var(--relleno);
+    background: var(--color-papel-3);
+    border: var(--borde);
+    border-radius: var(--radio-l);
+    box-shadow: var(--sombra-dura-l);
+    animation: form-auth-entra var(--duracion-lenta) var(--curva-salida) 120ms backwards;
+}
+
+/* Título + línea perforada */
+.form-auth h2 {
+    position: relative;
+    margin-inline: calc(var(--relleno) * -1);
+    padding: 0 var(--relleno) var(--espacio-5);
+    font-size: clamp(2.2rem, 1.6rem + 2vw, 3rem);
+    border-bottom: var(--borde-perforado);
+}
+
+/* Las dos muescas del ticket, a los costados de la línea */
+.form-auth h2::before,
+.form-auth h2::after {
+    content: "";
+    position: absolute;
+    bottom: -9px;
+    width: 16px;
+    height: 16px;
+    background: var(--color-papel);
+    border: var(--borde);
+    border-radius: 50%;
+}
+.form-auth h2::before {
+    left: -9px;
+    clip-path: inset(0 0 0 50%);
+}
+.form-auth h2::after {
+    right: -9px;
+    clip-path: inset(0 50% 0 0);
+}
+
+/* Campos */
+.form-campo {
+    display: grid;
+    gap: var(--espacio-2);
+}
+
+.form-campo label {
+    font-family: var(--fuente-mono);
+    font-size: var(--texto-xs);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-tinta-suave);
+    transition: color var(--duracion-rapida) var(--curva-salida);
+}
+
+.form-campo input {
+    background: var(--color-papel);
+}
+
+/* El label se pone rojo cuando estás escribiendo en su campo */
+.form-campo:focus-within label {
+    color: var(--color-acento);
+}
+
+/* Error: se marca solo después de que el usuario tocó el campo */
+.form-campo:has(input:user-invalid) label {
+    color: var(--color-peligro);
+}
+.form-campo input:user-invalid {
+    border-color: var(--color-peligro);
+    box-shadow: 3px 3px 0 0 var(--color-peligro);
+}
+
+/* Ayuda debajo de un campo */
+.form-campo small {
+    color: var(--color-tinta-suave);
+}
+
+/* Botón */
+.button-form {
+    margin-top: var(--espacio-2);
+    padding: 1rem;
+    font-weight: 700;
+    font-size: var(--texto-base);
+    text-transform: capitalize;
+    color: var(--color-sobre-acento);
+    background-color: var(--color-acento);
+    border: var(--borde);
+    border-radius: var(--radio-m);
+    box-shadow: var(--sombra-dura);
+    transition:
+        scale var(--duracion-rapida) var(--curva-salida),
+        box-shadow var(--duracion-rapida) var(--curva-salida);
+}
+.button-form:hover {
+    scale: 1.03;
+    box-shadow: 6px 6px 0 0 var(--color-sombra);
+}
+.button-form:active {
+    scale: 0.97;
+    box-shadow: var(--sombra-dura-s);
+}
+/* Mientras se envía: apagado y sin animación */
+.button-form:disabled,
+.button-form:disabled:hover,
+.button-form:disabled:active {
+    opacity: 0.6;
+    cursor: wait;
+    scale: 1;
+    box-shadow: var(--sombra-dura);
+}
+
+/* Mensaje de error del servidor (ej: "Ese email ya está registrado") */
+.form-error {
+    padding: var(--espacio-3) var(--espacio-4);
+    font-size: var(--texto-sm);
+    font-weight: 600;
+    color: var(--color-peligro);
+    background: var(--color-acento-suave);
+    border: var(--grosor) solid var(--color-peligro);
+    border-radius: var(--radio-m);
+}
+
+/* Link de abajo ("¿Ya tienes una cuenta?") */
+.form-auth > a {
+    align-self: center;
+    font-size: var(--texto-sm);
+    font-weight: 600;
+    color: var(--color-tinta-suave);
+}
+.form-auth > a:hover {
+    color: var(--color-acento);
+}
+
+@keyframes form-auth-entra {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+}
+
+/* ---------- LAYOUT DE LA PÁGINA ----------
+   Celular: hero arriba y formulario abajo.
+   Compu (900px o más): hero a la izquierda y formulario a la derecha. */
+.main-auth {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 100dvh;
+}
+.main-auth > .form-auth {
+    place-self: center;
+    margin: var(--espacio-8) var(--margen-lateral);
+    width: min(100% - var(--margen-lateral) * 2, 26rem);
+}
+@media (min-width: 900px) {
+    .main-auth {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}

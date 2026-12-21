@@ -1,0 +1,178 @@
+/* ---------- HERO DE AUTENTICACIÓN (login y registro) ----------
+   Panel "invertido": en modo claro es oscuro y en modo oscuro es claro,
+   así siempre contrasta con el formulario de al lado. */
+.hero-auth {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-7);
+  padding: var(--espacio-6) var(--margen-lateral) var(--espacio-6);
+  padding-right: calc(var(--margen-lateral) + 14px);
+  /* rojo ajustado para que se lea sobre el panel invertido */
+  --acento-panel: light-dark(#ff5a43, #c8321f);
+  background: var(--color-tinta);
+  color: var(--color-papel);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+@media (min-width: 900px) {
+  .hero-auth {
+    min-height: 100dvh;
+    position: sticky;
+    top: 0;
+    padding-block: var(--espacio-7);
+    padding-left: clamp(var(--espacio-6), 5vw, var(--espacio-9));
+  }
+}
+
+/* Link de volver */
+.hero-auth__volver {
+  align-self: flex-start;
+  display: inline-flex;
+  gap: var(--espacio-2);
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  opacity: 0.75;
+  transition:
+    opacity var(--duracion-rapida) var(--curva-salida),
+    transform var(--duracion-rapida) var(--curva-salida);
+}
+
+.hero-auth__volver:hover {
+  opacity: 1;
+  color: var(--acento-panel);
+  transform: translateX(-3px);
+}
+
+.hero-auth .etiqueta {
+  color: var(--acento-panel);
+}
+
+.hero-auth a {
+  text-decoration-color: var(--acento-panel);
+}
+
+.hero-auth a:hover {
+  color: var(--acento-panel);
+}
+
+/* Contenido principal */
+.hero-auth__contenido {
+  display: grid;
+  gap: var(--espacio-5);
+  justify-items: start;
+  margin-block: auto;
+}
+
+.hero-auth__contenido > * {
+  animation: hero-auth-entra var(--duracion-lenta) var(--curva-salida) backwards;
+}
+
+.hero-auth__contenido > :nth-child(2) { animation-delay: 80ms; }
+.hero-auth__contenido > :nth-child(3) { animation-delay: 160ms; }
+.hero-auth__contenido > :nth-child(4) { animation-delay: 240ms; }
+
+.hero-auth__titulo {
+  color: var(--color-papel);
+  font-size: clamp(2.8rem, 1.4rem + 4.6vw, 5.75rem);
+}
+
+.hero-auth__resaltado {
+  display: block;
+  color: var(--acento-panel);
+  font-style: italic;
+}
+
+.hero-auth__bajada {
+  font-size: var(--texto-lg);
+  max-width: 38ch;
+  opacity: 0.8;
+}
+
+.hero-auth__beneficios {
+  display: grid;
+  gap: var(--espacio-3);
+  width: 100%;
+  max-width: 24rem;
+  padding-top: var(--espacio-4);
+  border-top: 2px dashed color-mix(in srgb, var(--color-papel) 30%, transparent);
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hero-auth__beneficios li {
+  display: flex;
+  gap: var(--espacio-3);
+}
+
+.hero-auth__beneficios li::before {
+  content: "✓";
+  color: var(--acento-panel);
+  font-weight: 700;
+}
+
+/* "¿Ya tenés cuenta? Iniciá sesión" */
+.hero-auth__alternativa {
+  font-size: var(--texto-sm);
+  opacity: 0.85;
+}
+
+.hero-auth__alternativa a {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Tijera gigante de fondo */
+.hero-auth__tijera {
+  position: absolute;
+  right: -0.15em;
+  bottom: -0.3em;
+  z-index: -1;
+  font-size: clamp(12rem, 8rem + 18vw, 26rem);
+  line-height: 1;
+  color: var(--color-papel);
+  opacity: 0.05;
+  transform: rotate(-20deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Poste de barbería: vertical al costado en compu, horizontal abajo en celular */
+.hero-auth__poste {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 10px;
+  background: var(--franja);
+  animation: hero-auth-poste-x 2.4s linear infinite;
+}
+
+@media (min-width: 900px) {
+  .hero-auth__poste {
+    inset: 0 0 0 auto;
+    width: 14px;
+    height: auto;
+    border-left: var(--grosor) solid var(--color-papel);
+    animation-name: hero-auth-poste-y;
+  }
+}
+
+@keyframes hero-auth-poste-x {
+  to { background-position: var(--franja-tam) 0; }
+}
+
+@keyframes hero-auth-poste-y {
+  to { background-position: 0 calc(var(--franja-tam) * -1); }
+}
+
+@keyframes hero-auth-entra {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

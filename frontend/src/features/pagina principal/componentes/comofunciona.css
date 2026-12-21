@@ -1,0 +1,52 @@
+.pasos {
+  display: grid;
+  gap: var(--espacio-7);
+  padding-block: var(--espacio-10) var(--espacio-9);
+}
+
+.pasos__encabezado {
+  display: grid;
+  gap: var(--espacio-3);
+}
+
+.pasos__lista {
+  display: grid;
+  gap: var(--espacio-6);
+}
+
+@media (min-width: 760px) {
+  .pasos__lista {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.paso {
+  display: grid;
+  gap: var(--espacio-3);
+  align-content: start;
+  padding-top: var(--espacio-4);
+  border-top: var(--borde);
+}
+
+/* Número grande "hueco", solo el contorno */
+.paso__numero {
+  font-stretch: var(--ancho-angosto);
+  font-weight: 900;
+  font-size: var(--texto-4xl);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-acento);
+  transition: color var(--duracion-media) var(--curva-salida);
+}
+
+.paso:hover .paso__numero {
+  color: var(--color-acento);
+}
+
+.paso__titulo {
+  font-size: var(--texto-xl);
+}
+
+.paso__texto {
+  color: var(--color-tinta-suave);
+}

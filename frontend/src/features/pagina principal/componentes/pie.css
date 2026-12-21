@@ -1,0 +1,31 @@
+.pie {
+  padding-block: var(--espacio-7);
+  color: var(--color-papel);
+  background: var(--color-tinta);
+}
+
+.pie__interior {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espacio-6);
+}
+
+.pie__marca {
+  font-stretch: var(--ancho-angosto);
+  font-weight: 850;
+  font-size: 1.9rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* rojo ajustado para que se lea sobre el fondo invertido */
+.pie__marca span,
+.pie .etiqueta {
+  color: light-dark(#ff5a43, #c8321f);
+}
+
+.pie .etiqueta {
+  margin-bottom: var(--espacio-2);
+  font-stretch: normal;
+}

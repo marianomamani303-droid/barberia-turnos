@@ -1,0 +1,43 @@
+/* Cinta que se desplaza con los servicios */
+.cinta {
+  overflow: hidden;
+  padding-block: var(--espacio-4);
+  background: var(--color-tinta);
+  color: var(--color-papel);
+  border-block: var(--borde);
+  transform: rotate(-1.5deg) scale(1.02);
+}
+
+.cinta__pista {
+  display: flex;
+  width: max-content;
+  animation: cinta-avanza 32s linear infinite;
+}
+
+.cinta:hover .cinta__pista {
+  animation-play-state: paused;
+}
+
+.cinta__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-5);
+  padding-right: var(--espacio-5);
+  font-stretch: var(--ancho-angosto);
+  font-weight: 850;
+  font-size: var(--texto-2xl);
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.cinta__tijera {
+  color: var(--color-acento);
+  font-size: 0.7em;
+}
+
+@keyframes cinta-avanza {
+  to {
+    transform: translateX(-50%);
+  }
+}

@@ -1,0 +1,545 @@
+/* =====================================================================
+   ESTILO GLOBAL — Barbería turnos
+   ---------------------------------------------------------------------
+   Idea: el "ticket de turno" + el poste de barbería.
+   - Fondo papel cálido con grano, tinta casi negra, un rojo de poste
+     como acento y un azul que aparece muy de vez en cuando.
+   - Títulos en letra angosta y pesada (como un cartel de barbería),
+     horarios y números en monoespaciada (como un ticket impreso).
+   - Bordes finos de tinta y sombras "duras" sin desenfoque.
+   - Modo claro y oscuro automáticos. Para forzar uno:
+     <html data-tema="claro"> o <html data-tema="oscuro">
+   ===================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap");
+
+/* ---------------------------------------------------------------------
+   1. VARIABLES (tokens de diseño)
+   Usalas en tus componentes: color: var(--color-tinta);
+   --------------------------------------------------------------------- */
+:root {
+  color-scheme: light dark;
+
+  /* Colores: light-dark(modo claro, modo oscuro) */
+  --color-papel: light-dark(#f3eee3, #111216);        /* fondo de la página */
+  --color-papel-2: light-dark(#e9e2d2, #191b21);      /* zonas hundidas, hover */
+  --color-papel-3: light-dark(#fffdf8, #20232a);      /* tarjetas, inputs */
+  --color-tinta: light-dark(#15171c, #f1ebdd);        /* texto principal y bordes */
+  --color-tinta-suave: light-dark(#5b5f68, #a3a6ae);  /* texto secundario */
+  --color-linea: light-dark(rgb(21 23 28 / 0.14), rgb(241 235 221 / 0.14));
+  --color-linea-fuerte: light-dark(rgb(21 23 28 / 0.38), rgb(241 235 221 / 0.38));
+
+  --color-acento: light-dark(#c8321f, #ff5a43);       /* rojo poste de barbería */
+  --color-acento-suave: light-dark(#f6d9cf, #3a1a16); /* fondos con acento */
+  --color-sobre-acento: light-dark(#fffdf8, #15171c);  /* texto encima del rojo */
+  --color-azul: light-dark(#1f3fbf, #7c95ff);         /* usar poco: detalles */
+
+  --color-exito: light-dark(#2f7d4f, #5fd08f);
+  --color-alerta: light-dark(#a86f00, #f2b84b);
+  --color-peligro: light-dark(#b3261e, #ff6b63);
+
+  --color-sombra: light-dark(#15171c, #000000);
+
+  /* Tipografía */
+  --fuente-texto: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fuente-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --ancho-angosto: 68%;   /* font-stretch de los títulos tipo cartel */
+
+  --texto-xs: 0.75rem;
+  --texto-sm: 0.875rem;
+  --texto-base: 1rem;
+  --texto-lg: 1.125rem;
+  --texto-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --texto-2xl: clamp(1.6rem, 1.25rem + 1.5vw, 2.4rem);
+  --texto-3xl: clamp(2.4rem, 1.6rem + 3.4vw, 4.25rem);
+  --texto-4xl: clamp(3.2rem, 1.8rem + 6.5vw, 7.5rem);
+
+  /* Espaciado (múltiplos de 4px) */
+  --espacio-1: 0.25rem;
+  --espacio-2: 0.5rem;
+  --espacio-3: 0.75rem;
+  --espacio-4: 1rem;
+  --espacio-5: 1.5rem;
+  --espacio-6: 2rem;
+  --espacio-7: 3rem;
+  --espacio-8: 4rem;
+  --espacio-9: 6rem;
+  --espacio-10: 8rem;
+
+  /* Bordes, radios y sombras */
+  --grosor: 1.5px;
+  --borde: var(--grosor) solid var(--color-tinta);
+  --borde-suave: 1px solid var(--color-linea);
+  --borde-perforado: 2px dashed var(--color-linea-fuerte);
+
+  --radio-s: 4px;
+  --radio-m: 10px;
+  --radio-l: 18px;
+  --radio-pildora: 999px;
+
+  --sombra-dura-s: 2px 2px 0 0 var(--color-sombra);
+  --sombra-dura: 4px 4px 0 0 var(--color-sombra);
+  --sombra-dura-l: 8px 8px 0 0 var(--color-sombra);
+  --sombra-suave: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px -8px rgb(0 0 0 / 0.18);
+
+  /* Poste de barbería (rayas). Uso: background: var(--franja); */
+  --franja-tam: 28px;
+  --franja: linear-gradient(
+    45deg,
+    var(--color-acento) 0 12.5%,
+    var(--color-papel-3) 12.5% 25%,
+    var(--color-azul) 25% 37.5%,
+    var(--color-papel-3) 37.5% 50%,
+    var(--color-acento) 50% 62.5%,
+    var(--color-papel-3) 62.5% 75%,
+    var(--color-azul) 75% 87.5%,
+    var(--color-papel-3) 87.5% 100%
+  ) 0 0 / var(--franja-tam) var(--franja-tam);
+
+  /* Movimiento */
+  --curva-salida: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --curva-rebote: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duracion-rapida: 140ms;
+  --duracion-media: 260ms;
+  --duracion-lenta: 480ms;
+
+  /* Layout */
+  --ancho-max: 72rem;
+  --ancho-lectura: 65ch;
+  --margen-lateral: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+
+  /* Capas (z-index) */
+  --capa-base: 1;
+  --capa-flotante: 10;
+  --capa-navbar: 100;
+  --capa-modal: 1000;
+  --capa-aviso: 1100;
+}
+
+/* Forzar un tema a mano (por ejemplo desde un botón) */
+:root[data-tema="claro"] {
+  color-scheme: light;
+}
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------------
+   2. RESET MODERNO
+   --------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  hanging-punctuation: first last;
+  scroll-behavior: smooth;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* ---------------------------------------------------------------------
+   3. BASE
+   --------------------------------------------------------------------- */
+body {
+  min-height: 100dvh;
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-base);
+  line-height: 1.55;
+  color: var(--color-tinta);
+  background-color: var(--color-papel);
+  /* grano de papel muy sutil */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.07'/%3E%3C/svg%3E");
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+/* Firma de la marca: el poste de barbería girando arriba de todo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 5px;
+  z-index: var(--capa-aviso);
+  background: var(--franja);
+  animation: poste-gira 2.4s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes poste-gira {
+  to {
+    background-position: var(--franja-tam) 0;
+  }
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+
+/* Títulos: h1 y h2 son "cartel" (angostos, pesados, en mayúscula) */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.1;
+  text-wrap: balance;
+  color: var(--color-tinta);
+}
+
+h1,
+h2 {
+  font-stretch: var(--ancho-angosto);
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+}
+
+h1 {
+  font-size: var(--texto-4xl);
+}
+
+h2 {
+  font-size: var(--texto-3xl);
+}
+
+h3 {
+  font-size: var(--texto-2xl);
+  font-weight: 750;
+  letter-spacing: -0.015em;
+}
+
+h4 {
+  font-size: var(--texto-xl);
+  font-weight: 700;
+}
+
+h5,
+h6 {
+  font-size: var(--texto-lg);
+  font-weight: 700;
+}
+
+p {
+  text-wrap: pretty;
+  max-width: var(--ancho-lectura);
+}
+
+small {
+  font-size: var(--texto-sm);
+}
+
+strong,
+b {
+  font-weight: 700;
+}
+
+/* Links: subrayado con el rojo de acento */
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-acento);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+  transition:
+    color var(--duracion-rapida) var(--curva-salida),
+    text-underline-offset var(--duracion-rapida) var(--curva-salida);
+}
+
+a:hover {
+  color: var(--color-acento);
+  text-underline-offset: 0.32em;
+}
+
+/* Horarios y números: estilo ticket impreso */
+time,
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--fuente-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+code,
+kbd {
+  font-size: 0.9em;
+  padding: 0.1em 0.35em;
+  border-radius: var(--radio-s);
+  background: var(--color-papel-2);
+}
+
+kbd {
+  border: var(--borde-suave);
+  box-shadow: 0 2px 0 var(--color-linea-fuerte);
+}
+
+/* Separador: línea perforada como la de un ticket */
+hr {
+  border: 0;
+  border-top: var(--borde-perforado);
+  margin-block: var(--espacio-6);
+}
+
+/* Tablas (listas de turnos, horarios) */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th {
+  text-align: left;
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-tinta-suave);
+}
+
+th,
+td {
+  padding: var(--espacio-3) var(--espacio-4);
+  border-bottom: var(--borde-suave);
+}
+
+/* ---------------------------------------------------------------------
+   4. FORMULARIOS (base para reservar turnos)
+   --------------------------------------------------------------------- */
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]),
+select,
+textarea {
+  width: 100%;
+  padding: var(--espacio-3) var(--espacio-4);
+  background: var(--color-papel-3);
+  border: var(--borde);
+  border-radius: var(--radio-m);
+  transition:
+    box-shadow var(--duracion-rapida) var(--curva-salida),
+    transform var(--duracion-rapida) var(--curva-salida);
+}
+
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]):focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  box-shadow: var(--sombra-dura);
+  transform: translate(-2px, -2px);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-tinta-suave);
+  opacity: 0.8;
+}
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: var(--color-acento);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 6rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+}
+
+/* ---------------------------------------------------------------------
+   5. DETALLES GLOBALES
+   --------------------------------------------------------------------- */
+::selection {
+  background: var(--color-acento);
+  color: var(--color-sobre-acento);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--color-acento);
+  outline-offset: 3px;
+  border-radius: var(--radio-s);
+}
+
+html {
+  scrollbar-color: var(--color-linea-fuerte) transparent;
+  scrollbar-width: thin;
+}
+
+/* ---------------------------------------------------------------------
+   6. UTILIDADES (clases chicas para usar en cualquier lado)
+   --------------------------------------------------------------------- */
+
+/* Centra el contenido con un ancho máximo y márgenes laterales */
+.contenedor {
+  width: 100%;
+  max-width: calc(var(--ancho-max) + var(--margen-lateral) * 2);
+  margin-inline: auto;
+  padding-inline: var(--margen-lateral);
+}
+
+/* Textito chico arriba de un título: "RESERVÁ TU TURNO" */
+.etiqueta {
+  display: inline-block;
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-acento);
+}
+
+/* Barra con las rayas del poste de barbería */
+.franja {
+  height: 8px;
+  background: var(--franja);
+  border-radius: var(--radio-pildora);
+}
+
+/* Botón (sirve para <button> y para <Link>/<a>)
+   Variantes: .boton--secundario (papel) y .boton--invertido (tinta) */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  padding: 0.85em 1.4em;
+  font-weight: 700;
+  font-size: var(--texto-base);
+  line-height: 1.2;
+  text-decoration: none;
+  color: var(--color-sobre-acento);
+  background: var(--color-acento);
+  border: var(--borde);
+  border-radius: var(--radio-m);
+  box-shadow: var(--sombra-dura);
+  transition:
+    transform var(--duracion-rapida) var(--curva-salida),
+    box-shadow var(--duracion-rapida) var(--curva-salida);
+}
+
+.boton:hover {
+  color: var(--color-sobre-acento);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 0 var(--color-sombra);
+}
+
+.boton:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 0 var(--color-sombra);
+}
+
+.boton--secundario,
+.boton--secundario:hover {
+  color: var(--color-tinta);
+  background: var(--color-papel-3);
+}
+
+.boton--invertido,
+.boton--invertido:hover {
+  color: var(--color-papel);
+  background: var(--color-tinta);
+}
+
+/* Flechita que se corre cuando pasás el mouse por el botón */
+.boton__flecha {
+  transition: transform var(--duracion-media) var(--curva-rebote);
+}
+
+.boton:hover .boton__flecha {
+  transform: translateX(4px);
+}
+
+/* Oculta algo a la vista pero lo deja para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------------
+   7. ACCESIBILIDAD: menos movimiento si el usuario lo pidió
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

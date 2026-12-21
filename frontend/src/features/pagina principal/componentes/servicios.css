@@ -1,0 +1,91 @@
+/* Estilo "pizarra de precios" de barbería */
+.servicios {
+  padding-block: var(--espacio-9);
+  background: var(--color-papel-2);
+  border-block: var(--borde);
+}
+
+.servicios__interior {
+  display: grid;
+  gap: var(--espacio-7);
+}
+
+@media (min-width: 900px) {
+  .servicios__interior {
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: start;
+  }
+
+  .servicios__encabezado {
+    position: sticky;
+    top: var(--espacio-7);
+  }
+}
+
+.servicios__encabezado {
+  display: grid;
+  gap: var(--espacio-3);
+}
+
+.servicios__encabezado p {
+  color: var(--color-tinta-suave);
+}
+
+.servicios__lista {
+  display: grid;
+}
+
+.servicio {
+  display: flex;
+  align-items: baseline;
+  gap: var(--espacio-3);
+  padding-block: var(--espacio-4);
+  border-bottom: var(--borde-suave);
+}
+
+.servicio__nombre {
+  font-size: var(--texto-xl);
+  font-weight: 700;
+  transition: color var(--duracion-rapida) var(--curva-salida);
+}
+
+.servicio:hover .servicio__nombre {
+  color: var(--color-acento);
+}
+
+/* Los puntitos que unen el nombre con el precio */
+.servicio__puntos {
+  flex: 1;
+  min-width: var(--espacio-4);
+  border-bottom: 2px dotted var(--color-linea-fuerte);
+  transform: translateY(-0.3em);
+}
+
+.servicio__duracion {
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-xs);
+  color: var(--color-tinta-suave);
+  white-space: nowrap;
+}
+
+.servicio__precio {
+  font-family: var(--fuente-mono);
+  font-weight: 700;
+  font-size: var(--texto-lg);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .servicio {
+    flex-wrap: wrap;
+  }
+
+  .servicio__puntos {
+    display: none;
+  }
+
+  .servicio__precio {
+    margin-left: auto;
+  }
+}

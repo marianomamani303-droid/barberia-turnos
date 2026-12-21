@@ -1,0 +1,245 @@
+/* ---------- HERO ---------- */
+.hero {
+  padding-block: var(--espacio-9) var(--espacio-8);
+  overflow: clip;
+}
+
+.hero__grilla {
+  display: grid;
+  gap: var(--espacio-8);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .hero__grilla {
+    grid-template-columns: 1.25fr 0.75fr;
+  }
+}
+
+.hero__texto {
+  display: grid;
+  gap: var(--espacio-5);
+  justify-items: start;
+}
+
+.hero__titulo {
+  font-size: clamp(3.4rem, 1.6rem + 7vw, 8rem);
+}
+
+.hero__resaltado {
+  display: block;
+  color: var(--color-acento);
+  font-style: italic;
+}
+
+.hero__bajada {
+  font-size: var(--texto-lg);
+  color: var(--color-tinta-suave);
+  max-width: 44ch;
+}
+
+.hero__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-4);
+  margin-top: var(--espacio-2);
+}
+
+.hero__ventajas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2) var(--espacio-5);
+  margin-top: var(--espacio-2);
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-tinta-suave);
+}
+
+.hero__ventajas li::before {
+  content: "✓ ";
+  color: var(--color-acento);
+  font-weight: 700;
+}
+
+/* ---------- TICKET ---------- */
+.hero__visual {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 22rem);
+}
+
+/* Las rayas del poste asomando atrás del ticket */
+.hero__visual::before {
+  content: "";
+  position: absolute;
+  inset: 6% -8% -4% 10%;
+  background: var(--franja);
+  background-size: 40px 40px;
+  border: var(--borde);
+  border-radius: var(--radio-l);
+  transform: rotate(-7deg);
+}
+
+.ticket {
+  --muesca: 14px;
+  position: relative;
+  display: grid;
+  gap: var(--espacio-3);
+  padding: var(--espacio-5);
+  background: var(--color-papel-3);
+  border: var(--borde);
+  border-radius: var(--radio-l);
+  box-shadow: var(--sombra-dura-l);
+  transform: rotate(3deg);
+  transition: transform var(--duracion-lenta) var(--curva-rebote);
+  animation: ticket-entra 700ms var(--curva-salida) backwards;
+}
+
+.ticket:hover {
+  transform: rotate(0deg) translateY(-6px);
+}
+
+.ticket__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.ticket__numero {
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-sm);
+  color: var(--color-tinta-suave);
+}
+
+.ticket__hora {
+  font-family: var(--fuente-texto);
+  font-stretch: var(--ancho-angosto);
+  font-weight: 850;
+  font-size: clamp(4.5rem, 3rem + 5vw, 6.5rem);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+}
+
+.ticket__fecha {
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ticket__datos {
+  display: grid;
+  gap: var(--espacio-2);
+  margin-top: var(--espacio-2);
+}
+
+.ticket__datos div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espacio-4);
+  padding-bottom: var(--espacio-2);
+  border-bottom: var(--borde-suave);
+}
+
+.ticket__datos dt {
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-tinta-suave);
+}
+
+.ticket__datos dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Línea perforada con las dos muescas a los costados */
+.ticket__corte {
+  position: relative;
+  margin-inline: calc(var(--espacio-5) * -1);
+  border-top: var(--borde-perforado);
+}
+
+.ticket__corte::before,
+.ticket__corte::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--muesca) / -2 - 1px);
+  width: var(--muesca);
+  height: var(--muesca);
+  background: var(--color-papel);
+  border: var(--borde);
+  border-radius: 50%;
+}
+
+.ticket__corte::before {
+  left: calc(var(--muesca) / -2 - 1px);
+  clip-path: inset(0 0 0 50%);
+}
+
+.ticket__corte::after {
+  right: calc(var(--muesca) / -2 - 1px);
+  clip-path: inset(0 50% 0 0);
+}
+
+.ticket__pie {
+  display: grid;
+  gap: var(--espacio-2);
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-tinta-suave);
+  text-align: center;
+}
+
+.ticket__barras {
+  height: 2.5rem;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-tinta) 0 2px,
+    transparent 2px 4px,
+    var(--color-tinta) 4px 5px,
+    transparent 5px 8px,
+    var(--color-tinta) 8px 11px,
+    transparent 11px 13px
+  );
+}
+
+/* El sello de "Confirmado" que cae sobre el ticket */
+.ticket__sello {
+  position: absolute;
+  top: 28%;
+  right: clamp(-1.5rem, 3rem - 6vw, 0.5rem);
+  padding: 0.3em 0.7em;
+  font-family: var(--fuente-mono);
+  font-weight: 700;
+  font-size: var(--texto-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-acento);
+  background: color-mix(in srgb, var(--color-papel-3) 70%, transparent);
+  border: 2.5px solid var(--color-acento);
+  outline: 1.5px solid var(--color-acento);
+  outline-offset: 2px;
+  border-radius: var(--radio-s);
+  transform: rotate(-14deg);
+  animation: sello-cae 420ms var(--curva-rebote) 650ms backwards;
+}
+
+@keyframes ticket-entra {
+  from {
+    opacity: 0;
+    transform: rotate(10deg) translateY(40px);
+  }
+}
+
+@keyframes sello-cae {
+  from {
+    opacity: 0;
+    transform: rotate(-14deg) scale(2.2);
+  }
+}
